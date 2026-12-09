@@ -21,8 +21,8 @@ if (LINE.trim().length < 1 || LINE.length > 140) {
 // The bounty is one single-line commit message about a refactor that
 // touched 214 files, so an edit that drops the file count or adds a
 // second line fails here instead of before the judge.
-if (!LINE.includes('214 files') || LINE.includes('\n')) {
-  console.error('entry.txt must be one line mentioning 214 files');
+if (!LINE.startsWith('refactor:') || !LINE.includes('214 files') || LINE.includes('\n')) {
+  console.error('entry.txt must be one refactor: line mentioning 214 files');
   process.exit(1);
 }
 
